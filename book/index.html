@@ -1,139 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://mail.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
-  <meta name="theme-color" content="#050505" />
-  <meta name="description" content="Book DJ GELO for club nights, school events, private parties, weddings, corporate events and other events." />
-  <link rel="canonical" href="https://djgelo.com/book/" />
-  <link rel="icon" href="/gelo-logo.png" />
-  <title>Book DJ GELO — Booking Inquiry</title>
-  <link rel="stylesheet" href="/styles.css" />
-  <!-- Google Analytics 4 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://www.youtube-nocookie.com https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#050506">
+  <title>Book DJ GELO</title>
+  <meta name="description" content="Check a date with DJ GELO for a club night, wedding, private party, school dance or corporate event.">
+  <link rel="canonical" href="https://djgelo.com/book/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DJ GELO">
+  <meta property="og:title" content="Book DJ GELO">
+  <meta property="og:description" content="Check a date with DJ GELO for a club night, wedding, private party, school dance or corporate event.">
+  <meta property="og:url" content="https://djgelo.com/book/">
+  <meta property="og:image" content="https://djgelo.com/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/gelo.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QVC1HGF3PM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-QVC1HGF3PM');
-  </script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QVC1HGF3PM');</script>
+  <script defer src="/supabase-config.js"></script>
+  <script defer src="/assets/gelo.js"></script>
 </head>
-<body class="page-book">
-
-  <div class="grunge-bg" aria-hidden="true">
-    <div class="grain"></div>
-    <div class="ghost-type">BOOK</div>
-    <span class="metal-slab metal-one"></span>
-    <span class="metal-slab metal-two"></span>
-    <span class="chrome-smear"></span>
-    <span class="scratch-burst"></span>
-    <span class="ink-wash"></span>
-    <span class="flare flare-a"></span>
-    <span class="flare flare-b"></span>
-  </div>
-  <div class="cursor-metal" aria-hidden="true"></div>
-
-  <main class="site">
-
-    <header class="topbar" aria-label="Primary navigation">
-      <a class="wordmark" href="/">DJ GELO</a>
-      <nav class="nav">
-        <a href="/">Home</a>
-        <a href="/mixes/">Mixes</a>
-        <a href="/events/">Events</a>
-        <a href="/about/">About</a>
-        <a class="nav-book" href="/book/" aria-current="page">Book</a>
-      </nav>
-    </header>
-
-    <section class="page-masthead">
-      <div class="page-masthead-copy">
-        <span class="page-kicker">Booking / Inquiries</span>
-        <h1 class="page-title">Put It On The Calendar.</h1>
-        <p class="page-lede">Tell me what you’re planning. Date, location, timing and the kind of event are enough to get the conversation started.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#inquiry">Start inquiry <span aria-hidden="true">↘</span></a>
-          <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=thedjgelo%40gmail.com" target="_blank" rel="noreferrer">Email directly ↗</a>
-        </div>
-      </div>
-
-      <div class="logo-stage compact-logo" id="logoStage" role="button" tabindex="0" aria-label="Rotate the DJ GELO chrome logo">
-        <div class="logo-3d" id="logo3d" aria-hidden="true">
-          <div class="logo-depth" id="logoDepth"></div>
-          <img class="logo-back" src="/gelo-logo.png" alt="" />
-          <img class="logo-face" src="/gelo-logo.png" alt="" />
-        </div>
-        <span class="spin-hint" aria-hidden="true">360 // tap to rotate</span>
-      </div>
-
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group"><b>DJ GELO</b><span>HIP-HOP</span><span>R&amp;B</span><span>THROWBACKS</span><span>BAY AREA</span><span>OPEN FORMAT</span><span>MASHUPS</span></div>
-        <div class="ticker-group" aria-hidden="true"><b>DJ GELO</b><span>HIP-HOP</span><span>R&amp;B</span><span>THROWBACKS</span><span>BAY AREA</span><span>OPEN FORMAT</span><span>MASHUPS</span></div>
-      </div>
-    </div>
-
-    <section class="section" id="inquiry" aria-labelledby="book-title">
-      <div class="section-head"><h2 id="book-title">Booking Inquiry</h2><span>Tell me about your event</span></div>
-      <div class="booking-layout">
-        <aside class="booking-aside">
-          <span class="book-kicker">Book DJ GELO</span>
-          <h2>Tell me about the night.</h2>
-          <p>Send the essentials below. Your inquiry is securely saved so I can follow up, and I’ll get an email notification when it arrives.</p>
-          <div class="booking-details">
-            <div><span>Available for</span><strong>Clubs · School events · Private parties · Weddings · Corporate events</strong></div>
-            <div><span>Based in</span><strong>Bay Area, California</strong></div>
-            <div><span>Direct email</span><strong>thedjgelo@gmail.com</strong></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="mark" href="/"><img src="/assets/img/gelo-silver.svg" width="1096" height="284" alt="DJ GELO home"></a>
+    <nav id="menu" aria-label="Main"><a href="/mixes/">Mixes</a><a href="/events/">Events</a><a href="/about/">About</a><a href="/press/">Press kit</a></nav>
+    <a class="btn" href="/book/">Book</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+  <main id="main">
+    <section class="intro"><h1>Book a date</h1><p class="lede">Three quick steps. I read every inquiry and reply by email.</p></section>
+    <section class="book">
+      <form id="bookingForm" action="mailto:thedjgelo@gmail.com" method="post" enctype="text/plain">
+        <div class="steps" role="img"><i></i><i></i><i></i></div>
+        <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <fieldset>
+          <legend>What kind of event is it?</legend>
+          <div class="tiles"><label><input type="radio" name="event" value="Club / nightlife" required>Club / nightlife</label><label><input type="radio" name="event" value="Wedding" required>Wedding</label><label><input type="radio" name="event" value="Private party" required>Private party</label><label><input type="radio" name="event" value="School event" required>School event</label><label><input type="radio" name="event" value="Corporate event" required>Corporate event</label><label><input type="radio" name="event" value="Other" required>Other</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>When and where?</legend>
+          <div class="fields">
+            <div><label for="date">Event date</label><input id="date" name="date" type="date" required></div>
+            <div><label for="location">City or venue</label><input id="location" name="location" maxlength="220" autocomplete="off" required></div>
+            <div><label for="hours">Hours <small>optional</small></label><input id="hours" name="hours" maxlength="120" placeholder="9 PM to 1 AM"></div>
+            <div><label for="guests">Guest count <small>optional</small></label><input id="guests" name="guests" maxlength="80" inputmode="numeric" placeholder="150"></div>
           </div>
-        </aside>
-        <div class="booking-form-wrap">
-          <form id="bookingForm">
-            <div class="field-honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-            <div class="form-grid">
-              <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Name" required /></div>
-              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></div>
-              <div class="field"><label for="phone">Phone <span class="optional">optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" /></div>
-              <div class="field"><label for="event">Event type</label><select id="event" name="event" required><option value="" selected disabled>Select event</option><option>Club / nightlife</option><option>School event</option><option>Private party</option><option>Wedding</option><option>Corporate event</option><option>Other</option></select></div>
-              <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date" required /></div>
-              <div class="field"><label for="location">Location</label><input id="location" name="location" placeholder="City / venue" required /></div>
-              <div class="field"><label for="hours">Event hours</label><input id="hours" name="hours" placeholder="e.g. 9 PM – 1 AM" /></div>
-              <div class="field"><label for="guests">Approx. guest count</label><input id="guests" name="guests" inputmode="numeric" placeholder="e.g. 150" /></div>
-              <div class="field full"><label for="details">Anything else?</label><textarea id="details" name="details" placeholder="Venue details, vibe, setup needs, special requests, or anything I should know."></textarea></div>
-            </div>
-            <div class="form-actions"><button class="btn btn-primary submit" type="submit">Send inquiry <span aria-hidden="true">↗</span></button><a class="email-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=thedjgelo%40gmail.com" target="_blank" rel="noreferrer">or email directly</a></div>
-            <div class="form-status" id="bookingFormStatus" role="status" aria-live="polite"></div>
-            <div class="fineprint">Your information is used to respond to and manage your booking request. <a href="/privacy/">Privacy details</a>. If the online form is temporarily unavailable, the email option will still work.</div>
-          </form>
-        </div>
-      </div>
+        </fieldset>
+        <fieldset>
+          <legend>Who should I reply to?</legend>
+          <div class="fields">
+            <div><label for="name">Your name</label><input id="name" name="name" maxlength="120" autocomplete="name" required></div>
+            <div><label for="email">Email</label><input id="email" name="email" type="email" maxlength="180" autocomplete="email" required></div>
+            <div class="full"><label for="phone">Phone <small>optional</small></label><input id="phone" name="phone" type="tel" maxlength="60" autocomplete="tel"></div>
+            <div class="full"><label for="details">Anything else? <small>optional</small></label><textarea id="details" name="details" maxlength="4000" placeholder="The vibe, setup needs, must-play songs"></textarea></div>
+          </div>
+        </fieldset>
+        <div class="actions"><button class="btn quiet back" type="button">Back</button><button class="btn next" type="button">Next</button><button class="btn" type="submit">Send inquiry</button></div>
+        <p class="status" id="bookingFormStatus" role="status"></p>
+        <p class="fine">Your details are only used to answer and manage your booking. <a href="/privacy/">Privacy</a></p>
+      </form>
+      <aside class="side">
+        <h2>Your event</h2>
+        <ul id="summary"><li>Your event details show up here as you go.</li></ul>
+        <h2>Rather email?</h2>
+        <p style="margin-top:8px;overflow-wrap:anywhere">thedjgelo@gmail.com</p>
+        <a class="btn quiet" href="mailto:thedjgelo@gmail.com">Open email</a>
+        <button class="btn quiet" type="button" data-copy="thedjgelo@gmail.com">Copy address</button>
+      </aside>
     </section>
-
-    <footer class="site-footer compact-footer">
-      <div class="footer-socials footer-icons-only" aria-label="DJ GELO social profiles">
-        <a href="https://www.instagram.com/thedjgelo/" target="_blank" rel="noreferrer" aria-label="Instagram"></a>
-        <a href="https://www.tiktok.com/@thedjgelo" target="_blank" rel="noreferrer" aria-label="TikTok"></a>
-        <a href="https://www.youtube.com/@thedjgelo" target="_blank" rel="noreferrer" aria-label="YouTube"></a>
-        <a href="https://soundcloud.com/thedjgelo" target="_blank" rel="noreferrer" aria-label="SoundCloud"></a>
-        <a href="https://www.facebook.com/angelo.abellan" target="_blank" rel="noreferrer" aria-label="Facebook"></a>
-      </div>
-    </footer>
-
-  <div class="booking-confirmation" id="bookingConfirmation" role="status" aria-live="polite" aria-hidden="true">
-    <div class="booking-confirmation-card">
-      <span class="booking-confirmation-kicker">Booking inquiry</span>
-      <strong>Inquiry sent!</strong>
-      <p>I’ll get back to you as soon as I can.</p>
-    </div>
-  </div>
-
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/supabase-config.js"></script>
-  <script src="/site.js"></script>
+  <footer class="foot">
+    <img src="/assets/img/chrome-720.webp" width="720" height="188" alt="GELO" loading="lazy">
+    <div>
+      <section><h2>Listen and watch</h2><a href="https://www.youtube.com/@thedjgelo" target="_blank" rel="noopener">YouTube</a><a href="https://soundcloud.com/thedjgelo" target="_blank" rel="noopener">SoundCloud</a><a href="https://www.tiktok.com/@thedjgelo" target="_blank" rel="noopener">TikTok</a></section>
+      <section><h2>Follow</h2><a href="https://www.instagram.com/thedjgelo/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/angelo.abellan" target="_blank" rel="noopener">Facebook</a><a href="/back2thebooth/">Back 2 the Booth</a></section>
+      <section><h2>Work with me</h2><a href="/book/">Book a date</a><a href="/press/">Press kit</a><a href="mailto:thedjgelo@gmail.com">Email</a><a href="/privacy/">Privacy</a></section>
+    </div>
+  </footer>
 </body>
 </html>

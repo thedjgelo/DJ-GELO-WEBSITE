@@ -1,37 +1,71 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://mail.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
-  <meta name="theme-color" content="#050505" />
-  <meta name="description" content="Back 2 The Booth — Bay Area events presented by DJ GELO." />
-  <link rel="canonical" href="https://djgelo.com/back2thebooth/" />
-  <link rel="icon" href="/gelo-logo.png" />
-  <title>Back 2 The Booth — Bay Area Events</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://www.youtube-nocookie.com https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Back 2 the Booth, Bay Area events</title>
+  <meta name="description" content="R&amp;B and Bay Area hip-hop nights in San Jose and San Francisco. Next date, lineup and RSVP.">
+  <link rel="canonical" href="https://djgelo.com/back2thebooth/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Back 2 the Booth">
+  <meta property="og:title" content="Back 2 the Booth, Bay Area events">
+  <meta property="og:description" content="R&amp;B and Bay Area hip-hop nights in San Jose and San Francisco. Next date, lineup and RSVP.">
+  <meta property="og:url" content="https://djgelo.com/back2thebooth/">
+  <meta property="og:image" content="https://djgelo.com/assets/b2tb/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/b2tb/icon-180.png">
+  <link rel="apple-touch-icon" href="/assets/b2tb/icon-180.png">
+  <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/gelo.css">
+  <link rel="stylesheet" href="/assets/b2tb.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QVC1HGF3PM"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QVC1HGF3PM');</script>
+  <script defer src="/supabase-config.js"></script>
+  <script defer src="/assets/gelo.js"></script>
 </head>
-<body class="page-b2tb">
-  <div class="b2tb-bg" aria-hidden="true"><span>B2TB</span><i></i><i></i></div>
-  <main class="site b2tb-site">
-    <header class="b2tb-header"><a class="b2tb-mark" href="/back2thebooth/">BACK 2 THE BOOTH</a><a class="b2tb-back" href="/">DJ GELO ↗</a></header>
-
-    <section class="b2tb-hero">
-      <div><span class="feature-kicker">Bay Area event series</span><h1>Back 2<br>The Booth</h1><p>Built around the music, the crowd and the feeling of being back where you want to be.</p><div class="hero-actions"><a class="btn btn-primary" href="#next">Next event <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="https://www.instagram.com/back2thebooth/" target="_blank" rel="noreferrer">@back2thebooth ↗</a></div></div>
-      <div class="b2tb-poster" aria-hidden="true"><span>BACK</span><span>2 THE</span><span>BOOTH</span></div>
+<body class="b2tb">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="b2-top">
+    <a href="/back2thebooth/"><img src="/assets/b2tb/wordmark-640.webp" width="640" height="107" alt="Back 2 the Booth"></a>
+    <a class="jump" href="#past">Past nights</a>
+    <a class="jump" href="https://www.instagram.com/back2thebooth/" target="_blank" rel="noopener">Instagram</a>
+    <a href="/">DJ GELO</a>
+  </header>
+  <main id="main">
+    <section class="b2-hero">
+      <div class="aura" aria-hidden="true"></div>
+      <div id="b2Next">
+        <h1>Back 2 the Booth</h1>
+        <div class="b2-info"><div><p class="place">Built around the music, the crowd and the feeling of being back where you want to be.</p><p class="sound">The next date goes up on Instagram first.</p></div>
+        <div><a class="btn rsvp" href="https://www.instagram.com/back2thebooth/" target="_blank" rel="noopener">Follow @back2thebooth</a></div></div>
+      </div>
     </section>
-
-    <section class="section" id="next"><div class="section-head"><h2>Next Event</h2><span>Tickets + details</span></div><div id="b2tbUpcoming" class="events-stack"><div class="event-empty"><span class="feature-kicker">Loading</span><h3>Checking the calendar.</h3></div></div></section>
-
-    <section class="section b2tb-about"><div class="section-head"><h2>About B2TB</h2><span>More than a flyer</span></div><div class="b2tb-about-grid"><p class="b2tb-lead">Back 2 The Booth is DJ GELO’s event platform for nights built with intention—from the lineup and venue to the music that brings everyone together.</p><p>The page lives inside DJGELO.com so B2TB can have its own identity while staying connected to the DJ, mixes and wider story behind it.</p></div></section>
-
-    <section class="section"><div class="section-head"><h2>Past Events</h2><span>The archive</span></div><div id="b2tbPast" class="events-stack past-events"></div></section>
-
-    <section class="section b2tb-follow"><div class="event-cta"><span class="feature-kicker">Follow the next one</span><h2>@back2thebooth</h2><p>Flyers, announcements, lineups and ticket drops.</p><div class="hero-actions"><a class="btn btn-primary" href="https://www.instagram.com/back2thebooth/" target="_blank" rel="noreferrer">Follow B2TB ↗</a><a class="btn btn-ghost" href="/">Presented by DJ GELO ↗</a></div></div></section>
-    <footer class="b2tb-footer"><span>BACK 2 THE BOOTH</span><a href="/">DJGELO.COM</a></footer>
+    <section class="band" id="b2Lineup" style="padding-top:clamp(24px,3vw,48px)" hidden>
+      <div class="head"><h2>On the decks</h2></div>
+      <ul class="lineup"></ul>
+    </section>
+    <section class="b2-about">
+      <figure><img src="/assets/b2tb/crowd.webp" width="1200" height="1500" alt="Friends at a Back 2 the Booth night" loading="lazy"></figure>
+      <div>
+        <h2>Nights built with intention</h2>
+        <p>Back 2 the Booth is DJ GELO’s event platform. The lineup, the venue and the music are picked to bring everyone together.</p>
+        <p>We run in San Jose and San Francisco. Flyers, lineups and ticket drops land on Instagram first.</p>
+        <div class="actions"><a class="btn dark" href="https://www.instagram.com/back2thebooth/" target="_blank" rel="noopener">Follow @back2thebooth</a><button class="btn outline" type="button" data-play="c3nI0IyADDk" data-title="B2TB Session 1: Club Hip-Hop + R&amp;B">Play B2TB Session 1</button></div>
+      </div>
+    </section>
+    <section class="band split" id="past">
+      <div class="stick"><h2>Past nights</h2></div>
+      <ul class="rows" id="b2Past"></ul>
+    </section>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/site.js"></script>
+  <footer class="b2-foot">
+    <img src="/assets/b2tb/icon-400.webp" width="400" height="197" alt="B2TB" loading="lazy">
+    <a href="https://www.instagram.com/back2thebooth/" target="_blank" rel="noopener">Instagram</a><a href="/events/">All DJ GELO dates</a><a href="/">djgelo.com</a><a href="/privacy/">Privacy</a>
+  </footer>
 </body>
 </html>

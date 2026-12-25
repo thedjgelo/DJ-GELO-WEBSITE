@@ -1,0 +1,15 @@
+{
+  "2027-01-01": {
+    "number": "005",
+    "headline": "The first function of 2027",
+    "accent": "#a88cfa",
+    "venue": "Fuze Nightclub, San Jose",
+    "sound": "R&B and Bay Area hip-hop all night",
+    "button": "Free RSVP before 11PM",
+    "lineup": [
+      { "name": "JB", "photo": "/assets/b2tb/jb.webp" },
+      { "name": "Hello Nicki", "photo": "/assets/b2tb/hello-nicki.webp" },
+      { "name": "TOPDOLF", "photo": "/assets/b2tb/topdolf.webp" }
+    ]
+  }
+}
