@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
   <meta name="robots" content="noindex,nofollow" />
@@ -16,7 +16,7 @@
   <main class="admin-shell">
     <header class="admin-header">
       <a class="admin-brand" href="/" target="_blank" rel="noreferrer"><img src="/gelo-logo.png" alt="DJ GELO" /><span>ADMIN</span></a>
-      <div class="admin-session"><span id="adminEmail"></span><button id="logoutButton" class="ghost-button" type="button" hidden>Log out</button></div>
+      <div class="admin-session"><span id="adminEmail"></span><button id="securityButton" class="ghost-button" type="button" hidden>Security</button><button id="logoutButton" class="ghost-button" type="button" hidden>Log out</button></div>
     </header>
 
     <section id="setupNotice" class="setup-notice" hidden><strong>Supabase setup required.</strong> Add your project URL and publishable key to <code>supabase-config.js</code>, then refresh.</section>
@@ -31,6 +31,11 @@
         <button class="primary-button" type="submit">Log in</button>
         <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
       </form>
+      <form id="codeForm" class="stack-form" hidden>
+        <label>6-digit code from your authenticator app<input id="loginCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+        <button class="primary-button" type="submit">Continue</button>
+        <p id="codeStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section id="dashboardView" hidden>
@@ -40,19 +45,21 @@
         <button type="button" class="tab" data-tab="inquiries">Inquiries <span id="newInquiryCount" class="count-badge" hidden></span></button>
         <button type="button" class="tab" data-tab="bookings">Gigs</button>
         <button type="button" class="tab" data-tab="invoices">Invoices</button>
+        <button type="button" class="tab" data-tab="money">Money</button>
+        <button type="button" class="tab" data-tab="taxes">Taxes</button>
       </nav>
 
       <section id="dashboardPanel" class="admin-panel">
         <div class="panel-heading"><div><span class="eyebrow">OVERVIEW</span><h1>Dashboard</h1></div><button id="refreshDashboardButton" class="ghost-button" type="button">Refresh</button></div>
         <div class="dashboard-period-bar">
-          <label class="toolbar-field"><span>Financial period</span><select id="dashboardPeriod"><option value="month">This month</option><option value="last_month">Last month</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Custom</option></select></label>
+          <label class="toolbar-field"><span>Financial period</span><select id="dashboardPeriod"><option value="month">This month</option><option value="last_month">Last month</option><option value="year">This year</option><option value="last_year">Last year</option><option value="all">All time</option><option value="custom">Custom</option></select></label>
           <label class="toolbar-field dashboard-custom" id="dashboardStartWrap" hidden><span>From</span><input id="dashboardStart" type="date" /></label>
           <label class="toolbar-field dashboard-custom" id="dashboardEndWrap" hidden><span>To</span><input id="dashboardEnd" type="date" /></label>
         </div>
         <div class="metric-grid">
           <article class="metric-card"><span>Gigs in period</span><strong id="metricPeriodGigs">0</strong></article>
-          <article class="metric-card"><span>Gross</span><strong id="metricPeriodGross">$0</strong></article>
-          <article class="metric-card"><span>Collected</span><strong id="metricPeriodCollected">$0</strong></article>
+          <article class="metric-card"><span>Booked, by gig date</span><strong id="metricPeriodGross">$0</strong></article>
+          <article class="metric-card"><span>Collected, by pay date</span><strong id="metricPeriodCollected">$0</strong></article>
           <article class="metric-card"><span>Expenses</span><strong id="metricPeriodExpenses">$0</strong></article>
           <article class="metric-card"><span>Net</span><strong id="metricPeriodNet">$0</strong></article>
           <article class="metric-card"><span>DJ GELO net</span><strong id="metricDjNet">$0</strong></article>
@@ -103,6 +110,34 @@
         <div class="notice-card"><strong>Draft vs send</strong><p>“Draft email” opens Gmail with the client, subject and message filled in; attach the PDF manually. “Send invoice” sends the stored PDF automatically through Resend.</p></div>
         <div id="invoicesList" class="admin-list"></div>
       </section>
+
+      <section id="moneyPanel" class="admin-panel" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">MONEY IN + OUT</span><h1>Money</h1></div><div class="heading-actions"><button id="moneyAdd" class="primary-button" type="button">+ Record payment</button></div></div>
+        <div class="subtabs" role="group" aria-label="Money sections"><button type="button" class="subtab is-active" data-view="income">Income</button><button type="button" class="subtab" data-view="expenses">Expenses</button><button type="button" class="subtab" data-view="mileage">Mileage</button><button type="button" class="subtab" data-view="people">People</button></div>
+        <div class="inquiry-toolbar money-toolbar">
+          <label class="toolbar-field toolbar-search"><span>Search</span><input id="moneySearch" type="search" placeholder="Name, gig, notes…" /></label>
+          <label class="toolbar-field"><span>Year</span><select id="moneyYear"></select></label>
+          <label class="toolbar-field"><span>Business</span><select id="moneyBrand"><option value="all">Both</option><option value="djgelo">DJ GELO</option><option value="b2tb">B2TB</option></select></label>
+          <label class="check-field" id="moneyReviewWrap"><input id="moneyReview" type="checkbox" /><span>Only dates to check</span></label>
+        </div>
+        <div id="moneyMeta" class="results-meta"></div>
+        <div id="moneyList" class="admin-list"></div>
+      </section>
+
+      <section id="taxesPanel" class="admin-panel" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">TAXES</span><h1>Taxes</h1></div></div>
+        <div class="dashboard-period-bar">
+          <label class="toolbar-field"><span>Year</span><select id="taxYear"></select></label>
+          <label class="toolbar-field"><span>Business</span><select id="taxBrand"><option value="all">Both</option><option value="djgelo">DJ GELO</option><option value="b2tb">B2TB</option></select></label>
+          <label class="toolbar-field"><span>Export for tax preparer</span><select id="taxExport"><option value="">Choose a file…</option><option value="summary">Schedule C summary</option><option value="income">Income</option><option value="expenses">Expenses</option><option value="mileage">Mileage log</option><option value="people">People paid</option></select></label>
+        </div>
+        <div id="taxBody"></div>
+      </section>
+
+      <section id="securityPanel" class="admin-panel" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">ACCOUNT</span><h1>Security</h1></div></div>
+        <div id="securityBody"></div>
+      </section>
     </section>
   </main>
 
@@ -133,16 +168,27 @@
         <label>Gig type<select id="bookingGigKind"><option value="dj_gig">DJ gig</option><option value="b2tb_event">B2TB event</option></select></label><label>Status<select id="bookingStatus"><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
         <label>Client / event name<input id="bookingClientName" required /></label><label>Email<input id="bookingClientEmail" type="email" /></label><label>Phone<input id="bookingClientPhone" /></label><label>Event type<input id="bookingEventType" /></label>
         <label>Event date<input id="bookingEventDate" type="date" required /></label><label>Event hours<input id="bookingEventHours" /></label><label class="wide">Location / venue<input id="bookingLocation" /></label><label>Guest count<input id="bookingGuestCount" /></label>
-        <label>Agreed DJ pay<input id="bookingAgreedPrice" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>Deposit amount<input id="bookingDepositAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>DJ pay collected<input id="bookingPaidAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label>
-        <label>Ticket / event revenue<input id="bookingTicketRevenue" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>Tips<input id="bookingTipsAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>General / misc expenses<input id="bookingExpensesAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label><div class="wide form-subhead"><strong>B2TB costs</strong><span>Optional breakdown for your own events. These roll into total expenses.</span></div><label>DJ costs<input id="bookingB2tbDjCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>Staff costs<input id="bookingB2tbStaffCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>Venue costs<input id="bookingB2tbVenueCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>Marketing costs<input id="bookingB2tbMarketingCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label>Other B2TB costs<input id="bookingB2tbOtherCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label>
-        <label>Contract status<select id="bookingContractStatus"><option value="not_needed">Not needed</option><option value="not_sent">Not sent</option><option value="sent">Sent</option><option value="signed">Signed</option></select></label><label>Payment method<select id="bookingPaymentMethod"><option value="">Not set</option><option value="Zelle">Zelle</option><option value="Cash">Cash</option><option value="Venmo">Venmo</option><option value="Check">Check</option><option value="ACH / bank transfer">ACH / bank transfer</option><option value="Other">Other</option></select></label>
+        <label>Agreed DJ pay<input id="bookingAgreedPrice" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>Deposit amount<input id="bookingDepositAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>DJ pay collected<input id="bookingPaidAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        <label data-old-money>Ticket / event revenue<input id="bookingTicketRevenue" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>Tips<input id="bookingTipsAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>General / misc expenses<input id="bookingExpensesAmount" type="number" min="0" step="0.01" inputmode="decimal" /></label><div class="wide form-subhead" data-old-money><strong>B2TB costs</strong><span>Optional breakdown for your own events. These roll into total expenses.</span></div><label data-old-money>DJ costs<input id="bookingB2tbDjCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>Staff costs<input id="bookingB2tbStaffCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>Venue costs<input id="bookingB2tbVenueCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>Marketing costs<input id="bookingB2tbMarketingCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label><label data-old-money>Other B2TB costs<input id="bookingB2tbOtherCosts" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        <label>Contract status<select id="bookingContractStatus"><option value="not_needed">Not needed</option><option value="not_sent">Not sent</option><option value="sent">Sent</option><option value="signed">Signed</option></select></label><label data-old-money>Payment method<select id="bookingPaymentMethod"><option value="">Not set</option><option value="Zelle">Zelle</option><option value="Cash">Cash</option><option value="Venmo">Venmo</option><option value="Check">Check</option><option value="ACH / bank transfer">ACH / bank transfer</option><option value="Other">Other</option></select></label>
         <label>Record quality<select id="bookingDataQuality"><option value="complete">Complete</option><option value="partial">Partial</option><option value="estimated">Estimated</option></select></label>
-        <label class="check-field wide"><input id="bookingIncludeFinancialTotals" type="checkbox" checked /><span>Include this gig in financial totals</span></label>
+        <label class="check-field wide"><input id="bookingIncludeFinancialTotals" type="checkbox" checked /><span>Agreed pay is confirmed (count it in booked and outstanding totals)</span></label>
+        <label class="check-field wide" id="bookingNoPayWrap" hidden><input id="bookingNoPay" type="checkbox" /><span>Free gig, no pay to record</span></label>
+        <div class="wide" id="bookingLedgerWrap" hidden><div class="form-subhead"><strong>Payments and expenses</strong></div><div id="bookingLedger"></div><div class="heading-actions" id="bookingLedgerActions"><button id="bookingAddPayment" class="ghost-button" type="button">Record payment</button><button id="bookingAddExpense" class="ghost-button" type="button">Add expense</button></div></div>
         <label class="wide">Internal notes<textarea id="bookingNotes" rows="5" placeholder="Timeline, contact notes, special requests, expenses…"></textarea></label>
         <label class="wide">Source / history notes<textarea id="bookingSourceNotes" rows="3" placeholder="Invoice, Instagram post/story, manual reconstruction…"></textarea></label>
       </div>
       <p id="bookingFormStatus" class="status"></p>
       <div class="dialog-actions"><button id="deleteBookingButton" class="danger-button" type="button" hidden>Delete permanently</button><button id="archiveBookingButton" class="ghost-button" type="button" hidden>Archive</button><span class="spacer"></span><button id="cancelBookingButton" class="ghost-button" type="button">Cancel</button><button class="primary-button" type="submit">Save gig</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="recordDialog" class="admin-dialog">
+    <form id="recordForm" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow" id="recordEyebrow"></span><h2 id="recordTitle"></h2></div><button class="icon-button" id="recordClose" type="button" aria-label="Close">×</button></div>
+      <div class="form-grid" id="recordFields"></div>
+      <p id="recordStatus" class="status" role="status"></p>
+      <div class="dialog-actions"><button id="recordDelete" class="danger-button" type="button" hidden>Delete</button><span class="spacer"></span><button class="ghost-button" id="recordCancel" type="button">Cancel</button><button class="primary-button" type="submit">Save</button></div>
     </form>
   </dialog>
 
@@ -159,8 +205,10 @@
     </form>
   </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/vendor/supabase-2.121.0.js"></script>
   <script src="/supabase-config.js"></script>
+  <script src="/admin/money.js"></script>
   <script src="/admin/admin.js"></script>
+  <script src="/admin/ledger.js"></script>
 </body>
 </html>

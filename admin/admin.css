@@ -19,3 +19,21 @@
 .dashboard-period-bar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 12px}.dashboard-period-bar .toolbar-field{min-width:170px}.form-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0 2px;border-top:1px solid #2c2c2c;color:#eee}.form-subhead span{font-size:12px;color:#8e8e8e}.booking-row.is-archived{opacity:.58}.admin-dialog .dialog-actions{position:sticky;bottom:0;background:#0c0c0c;z-index:2;padding-bottom:4px}.check-field{display:flex!important;grid-template-columns:22px 1fr!important;align-items:center;gap:8px!important}.check-field input{width:20px!important;min-height:20px!important}.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:820px){.metric-grid{grid-template-columns:1fr 1fr}.dashboard-period-bar>*{flex:1 1 180px}}
 @media(max-width:680px){.dashboard-period-bar{display:grid;grid-template-columns:1fr}.dashboard-period-bar .toolbar-field{min-width:0}.admin-dialog .dialog-actions{margin-left:-16px;margin-right:-16px;padding:12px 16px;background:#0c0c0c}.primary-button,.ghost-button,.danger-button,.tab,.text-button{min-height:46px}.form-subhead{display:grid}.metric-card{padding:16px}.metric-card strong{font-size:28px}}
+
+/* v43 money, taxes, security */
+[hidden]{display:none!important}
+.subtabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}.subtab{min-height:44px;padding:8px 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:#aaa;font-weight:800;cursor:pointer}.subtab.is-active{color:#fff;border-color:#fff}
+.money-toolbar{align-items:end}.money-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 16px;border:1px solid #272727;background:#0c0c0c}.money-amount{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.quality-pill.warn{border-color:#8a6d1f;color:#f3d27a}
+.form-grid small{color:#949494;font-weight:500;line-height:1.45}.form-grid input[type=file]{padding:11px 13px}
+.metric-card small{display:block;margin-top:8px;color:#949494;font-size:12px}
+.tax-card{margin-top:10px}.dashboard-grid .tax-card{margin-top:0}.tax-card .panel-copy{margin-top:12px;max-width:760px}.big-money{margin:4px 0 0;font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto;margin-top:12px}.tax-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.tax-table th{color:#949494;font-size:12px;text-align:left;font-weight:700}.tax-table th,.tax-table td{padding:9px 14px 9px 0;border-bottom:1px solid #242424}.tax-table th:last-child,.tax-table td:last-child{padding-right:0}
+.fix-list{list-style:none;margin:0;padding:0}.fix-list li,.fix-gig{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #242424}.fix-list li:first-child{border-top:0}.fix-gig span{display:block;margin-top:3px;color:#999;font-size:12px}
+.mfa-setup{display:flex;gap:20px;align-items:flex-start;margin-top:16px}.mfa-setup img{background:#fff;padding:8px}.mfa-setup label{display:grid;gap:7px;margin:14px 0;font-size:13px;color:#bbb}.mfa-setup input{min-height:48px;background:#111;color:#fff;border:1px solid #333;padding:0 13px;font-size:18px;letter-spacing:.2em}.mfa-setup code{word-break:break-all;color:#fff}
+#bookingLedgerWrap .heading-actions{margin-top:10px}
+@media(max-width:680px){.money-row{grid-template-columns:minmax(0,1fr) auto}.money-row .row-actions{grid-column:1/-1}.mfa-setup{flex-direction:column}.fix-gig{flex-wrap:wrap}.tax-table{font-size:13px}.admin-session{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}#adminEmail{flex-basis:100%;text-align:right}}
+.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.metric-card strong{font-size:clamp(22px,3vw,36px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tax-card summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:800;cursor:pointer}.tax-card summary::before{content:'+';margin-right:10px;color:#aaa}.tax-card[open] summary::before{content:'−'}
+@media(max-width:820px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.metric-card{padding:14px}.metric-card strong{font-size:22px}.subtab{padding:8px 11px}}
