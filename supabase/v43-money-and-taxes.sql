@@ -238,14 +238,15 @@ for each row execute function public.apply_payment_to_invoice();
 
 -- 5. COPY EXISTING GIG MONEY INTO THE NEW TABLES ---------------------------
 -- The old gig columns are left untouched as a backup. Copies use the gig date and are
--- flagged "check the date" until confirmed. Re-running only refreshes rows still flagged.
+-- flagged "check the date" until confirmed. Gigs left out of the old totals are copied too,
+-- because money that was received counts as income. Re-running only refreshes rows still flagged.
 insert into public.payments (received_on, amount, kind, brand, method, payer, booking_id, needs_review, legacy_key)
 select b.event_date, x.amount, x.kind,
        case when b.gig_kind = 'b2tb_event' then 'b2tb' else 'djgelo' end,
        b.payment_method, b.client_name, b.id, true, b.id || ':' || x.kind
 from public.bookings b
 cross join lateral (values ('gig_pay', b.paid_amount), ('tickets', b.ticket_revenue), ('tips', b.tips_amount)) as x(kind, amount)
-where x.amount > 0 and b.include_financial_totals
+where x.amount > 0
 on conflict (legacy_key) do update
   set amount = excluded.amount, received_on = excluded.received_on, method = excluded.method, brand = excluded.brand
   where public.payments.needs_review;
@@ -263,7 +264,7 @@ cross join lateral (values
   ('marketing', 'advertising', 'Marketing costs', b.b2tb_marketing_costs),
   ('b2tb_other', 'other', 'Other event costs', b.b2tb_other_costs)
 ) as x(key, category, label, amount)
-where x.amount > 0 and b.include_financial_totals
+where x.amount > 0
 on conflict (legacy_key) do update
   set amount = excluded.amount, spent_on = excluded.spent_on, brand = excluded.brand
   where public.expenses.needs_review;
