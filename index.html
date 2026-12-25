@@ -1,55 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://mail.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
-  <meta name="theme-color" content="#050505" />
-  <meta name="description" content="DJ GELO — Bay Area open-format DJ. R&B, hip-hop, throwbacks, live sets, events and booking inquiries." />
-  <link rel="canonical" href="https://djgelo.com/" />
-  <link rel="icon" href="/gelo-logo.png" />
-  <title>DJ GELO — Official Site</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://www.youtube-nocookie.com https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#050506">
+  <title>DJ GELO, Bay Area open-format DJ</title>
+  <meta name="description" content="Hip-hop, R&amp;B and throwbacks for clubs, weddings and private events. Watch mixes, see upcoming dates and book DJ GELO.">
+  <link rel="canonical" href="https://djgelo.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DJ GELO">
+  <meta property="og:title" content="DJ GELO, Bay Area open-format DJ">
+  <meta property="og:description" content="Hip-hop, R&amp;B and throwbacks for clubs, weddings and private events. Watch mixes, see upcoming dates and book DJ GELO.">
+  <meta property="og:url" content="https://djgelo.com/">
+  <meta property="og:image" content="https://djgelo.com/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-180.png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/gelo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"DJ GELO","jobTitle":"DJ","url":"https://djgelo.com/","image":"https://djgelo.com/assets/img/share.jpg","homeLocation":{"@type":"Place","name":"San Francisco Bay Area"},"sameAs":["https://www.instagram.com/thedjgelo/","https://www.tiktok.com/@thedjgelo","https://www.youtube.com/@thedjgelo","https://soundcloud.com/thedjgelo"]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QVC1HGF3PM"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QVC1HGF3PM');</script>
+  <script defer src="/supabase-config.js"></script>
+  <script defer src="/assets/gelo.js"></script>
 </head>
-<body class="page-home">
-  <div class="grunge-bg" aria-hidden="true"><div class="grain"></div><div class="ghost-type">GELO</div><span class="metal-slab metal-one"></span><span class="metal-slab metal-two"></span><span class="chrome-smear"></span><span class="scratch-burst"></span><span class="ink-wash"></span><span class="flare flare-a"></span><span class="flare flare-b"></span></div>
-  <div class="cursor-metal" aria-hidden="true"></div>
-  <main class="site">
-    <header class="topbar" aria-label="Primary navigation"><a class="wordmark" href="/">DJ GELO</a><nav class="nav"><a href="/" aria-current="page">Home</a><a href="/mixes/">Mixes</a><a href="/events/">Events</a><a href="/about/">About</a><a class="nav-book" href="/book/">Book</a></nav></header>
-
-    <section class="hero" id="top">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="mark" href="/"><img src="/assets/img/logo-480.webp" width="480" height="240" alt="DJ GELO home"></a>
+    <nav id="menu" aria-label="Main"><a href="/mixes/">Mixes</a><a href="/events/">Events</a><a href="/about/">About</a><a href="/press/">Press kit</a></nav>
+    <a class="btn" href="/book/">Book</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="screens" data-wide="" data-tall="">
+        <figure><img src="/assets/img/decks-1365.webp" srcset="/assets/img/decks-720.webp 720w, /assets/img/decks-1365.webp 1365w" sizes="(max-width:760px) 100vw, 45vw" width="1365" height="2048" alt="DJ GELO cueing a track in headphones"></figure>
+        <figure class="now"><img src="/assets/img/crowd-1365.webp" srcset="/assets/img/crowd-720.webp 720w, /assets/img/crowd-1365.webp 1365w" sizes="(max-width:760px) 100vw, 45vw" width="1365" height="2048" alt="DJ GELO on the mic in front of a packed club"></figure>
+        <figure><img src="/assets/img/booth-1365.webp" srcset="/assets/img/booth-720.webp 720w, /assets/img/booth-1365.webp 1365w" sizes="(max-width:760px) 100vw, 45vw" width="1365" height="2048" alt="DJ GELO mixing in the booth on a Yhung T.O night"></figure>
+      </div>
       <div class="hero-copy">
-        <div class="eyebrow hero-identity">DJ GELO / BAY AREA / OPEN FORMAT</div>
-        <h1 class="sr-only">DJ GELO — Bay Area Open-Format DJ</h1>
-        <p class="hero-note hero-note-clean">The records you came for, mixed for the moment.</p>
-        <p class="hero-bio">I’m a Filipino Bay Area–based DJ moving between nightclubs, private events, college parties, corporate events and cultural celebrations — open format at the core, R&amp;B in the DNA, and every set built around the crowd.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="/book/">Book DJ GELO <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="/mixes/">Listen + Watch</a></div>
-      </div>
-      <div class="logo-stage" id="logoStage" role="button" tabindex="0" aria-label="Rotate the DJ GELO chrome logo"><div class="logo-3d" id="logo3d" aria-hidden="true"><div class="logo-depth" id="logoDepth"></div><img class="logo-back" src="/gelo-logo.png" alt="" /><img class="logo-face" src="/gelo-logo.png" alt="" /></div><span class="spin-hint" aria-hidden="true">Tap to rotate</span></div>
-    </section>
-
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-group"><b>DJ GELO</b><span>HIP-HOP</span><span>R&amp;B</span><span>THROWBACKS</span><span>BAY AREA</span><span>OPEN FORMAT</span><span>MASHUPS</span></div><div class="ticker-group" aria-hidden="true"><b>DJ GELO</b><span>HIP-HOP</span><span>R&amp;B</span><span>THROWBACKS</span><span>BAY AREA</span><span>OPEN FORMAT</span><span>MASHUPS</span></div></div></div>
-
-    <section class="section next-up-section" aria-labelledby="next-up-title"><div class="section-head"><h2 id="next-up-title">Next Up</h2><span>Upcoming dates</span></div><div id="homeNextEvent" class="home-next-event"><div class="event-empty compact-empty"><span class="feature-kicker">Loading dates</span><h3>Checking the calendar.</h3><p>Public dates will appear here automatically.</p></div></div><a class="text-route" href="/events/">View all events <span aria-hidden="true">↗</span></a></section>
-
-    <section class="section experience-section" aria-labelledby="experience-title">
-      <div class="section-head"><h2 id="experience-title">Selected Experience</h2><span>Built for different crowds and settings</span></div>
-      <div class="experience-board">
-        <div class="experience-list" aria-label="Event experience"><span>Nightclubs</span><span>School Events</span><span>Private Events</span><span>Weddings</span><span>Corporate Events</span><span>Cultural Events</span></div>
-        <div class="experience-credit"><span class="feature-kicker">DJ'D FOR</span><strong>Kalan.FrFr</strong><strong>Yhung T.O</strong><a class="text-route" href="/about/">Read the story <span aria-hidden="true">↗</span></a></div>
+        <button class="chrome" type="button" aria-label="Spin the DJ GELO logo"><span><img src="/assets/img/logo-1200.webp" width="1200" height="600" alt=""></span></button>
+        <div>
+          <h1>DJ GELO, Bay Area open-format DJ</h1>
+          <p class="lede">The records you came for, mixed for the moment.</p>
+          <div class="actions"><a class="btn" href="/book/">Book DJ GELO</a><a class="btn quiet" id="heroPlay" href="/mixes/">Play latest mix</a></div>
+        </div>
       </div>
     </section>
 
-    <section class="section connect-section" aria-labelledby="connect-title"><div class="section-head"><h2 id="connect-title">Connect</h2><span>@thedjgelo</span></div><div class="social-showcase"><a class="social-feature instagram-feature" href="https://www.instagram.com/thedjgelo/" target="_blank" rel="noreferrer"><span class="social-number">Instagram</span><div class="social-feature-copy"><h3>Events. Clips.<br>Updates.</h3><p>New dates, flyers, clips and day-to-day updates.</p></div><span class="social-cta">Follow @thedjgelo ↗</span><span class="social-watermark" aria-hidden="true">IG</span></a><div class="social-mini-grid"><a class="social-mini" href="https://www.tiktok.com/@thedjgelo" target="_blank" rel="noreferrer"><span>TikTok</span><strong>Clips + transitions</strong><em>@thedjgelo ↗</em></a><a class="social-mini" href="https://www.youtube.com/@thedjgelo" target="_blank" rel="noreferrer"><span>YouTube</span><strong>Full sets</strong><em>Watch ↗</em></a><a class="social-mini" href="https://soundcloud.com/thedjgelo" target="_blank" rel="noreferrer"><span>SoundCloud</span><strong>Mixes + edits</strong><em>Listen ↗</em></a><a class="social-mini" href="https://www.facebook.com/angelo.abellan" target="_blank" rel="noreferrer"><span>Facebook</span><strong>Updates + events</strong><em>Follow ↗</em></a></div></div></section>
+    <section class="band light">
+      <div class="head"><h2 class="widen">Next up</h2><a class="more" href="/events/">All dates</a></div>
+      <div id="next" aria-live="polite"><p>Checking the calendar…</p></div>
+    </section>
 
-    <section class="section home-booking-cta" aria-labelledby="home-book-title"><div class="event-cta"><span class="feature-kicker">Booking</span><h2 id="home-book-title">Planning an event?</h2><p>Nightclubs, school events, private events, weddings, corporate events and cultural celebrations.</p><a class="btn btn-primary" href="/book/">Send an inquiry <span aria-hidden="true">↗</span></a></div></section>
+    <section class="band rail-wrap">
+      <div class="head"><h2 class="widen">Mixes</h2><div class="arrows"><button type="button" aria-label="Previous mixes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="More mixes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="rail" id="rail" tabindex="0" aria-label="Recent mixes"><a class="more" href="https://www.youtube.com/@thedjgelo/videos" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <p style="margin-top:20px"><a class="more" href="/mixes/">All mixes and edits</a></p>
+    </section>
 
-    <footer class="site-footer compact-footer"><div class="footer-socials footer-icons-only" aria-label="DJ GELO social profiles"><a href="https://www.instagram.com/thedjgelo/" target="_blank" rel="noreferrer" aria-label="Instagram"></a><a href="https://www.tiktok.com/@thedjgelo" target="_blank" rel="noreferrer" aria-label="TikTok"></a><a href="https://www.youtube.com/@thedjgelo" target="_blank" rel="noreferrer" aria-label="YouTube"></a><a href="https://soundcloud.com/thedjgelo" target="_blank" rel="noreferrer" aria-label="SoundCloud"></a><a href="https://www.facebook.com/angelo.abellan" target="_blank" rel="noreferrer" aria-label="Facebook"></a></div></footer>
+    <section class="band split" style="padding-top:0">
+      <div class="stick"><h2 class="widen">Recent nights</h2><p class="lede">Clubs across Downtown San Jose and San Francisco, plus opening sets for Kalan.FrFr and Yhung T.O.</p><p><a class="more" href="/events/#past">Full archive</a></p></div>
+      <ul class="rows" id="recent"></ul>
+    </section>
+
+    <section class="ask light">
+      <figure><img src="/assets/img/decks-1365.webp" srcset="/assets/img/decks-720.webp 720w, /assets/img/decks-1365.webp 1365w" sizes="(max-width:760px) 100vw, 50vw" width="1365" height="2048" alt="DJ GELO behind the decks" loading="lazy"></figure>
+      <div>
+        <h2>What are you planning?</h2>
+        <ul class="kinds"><li><a href="/book/?type=Club%20%2F%20nightlife">Club night<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="/book/?type=Wedding">Wedding<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="/book/?type=Private%20party">Private party<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="/book/?type=School%20event">School event<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="/book/?type=Corporate%20event">Corporate event<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="/book/?type=Other">Something else<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul>
+      </div>
+    </section>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/site.js"></script>
+  <footer class="foot">
+    <img src="/assets/img/logo-1200.webp" width="1200" height="600" alt="DJ GELO" loading="lazy">
+    <div>
+      <section><h2>Listen and watch</h2><a href="https://www.youtube.com/@thedjgelo" target="_blank" rel="noopener">YouTube</a><a href="https://soundcloud.com/thedjgelo" target="_blank" rel="noopener">SoundCloud</a><a href="https://www.tiktok.com/@thedjgelo" target="_blank" rel="noopener">TikTok</a></section>
+      <section><h2>Follow</h2><a href="https://www.instagram.com/thedjgelo/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/angelo.abellan" target="_blank" rel="noopener">Facebook</a><a href="/back2thebooth/">Back 2 the Booth</a></section>
+      <section><h2>Work with me</h2><a href="/book/">Book a date</a><a href="/press/">Press kit</a><a href="mailto:thedjgelo@gmail.com">Email</a><a href="/privacy/">Privacy</a></section>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,18 @@
+{
+  "videos": [
+    { "id": "2s8cYtL_gnk", "title": "Hip-Hop & R&B Car Mix, Vol. 1", "note": "In a Tesla, with my dog", "length": "30:18", "tags": ["R&B", "Hip-hop"] },
+    { "id": "TBC1PKM36FU", "title": "Bedroom R&B Mix", "note": "Jhené Aiko, SZA, Daniel Caesar, Drake", "length": "49:41", "tags": ["R&B"] },
+    { "id": "c3nI0IyADDk", "title": "Club Hip-Hop + R&B", "note": "Top 40, Bay Area, 2000s", "length": "57:39", "tags": ["Hip-hop", "R&B", "Bay Area", "Throwbacks"] },
+    { "id": "gA8AVNEV_FY", "title": "KARRI Day Party", "note": "Sing-alongs, mashups, edits", "length": "1:01:47", "tags": ["Hip-hop", "R&B"] },
+    { "id": "m0Cvrg7t270", "title": "Bay Area Hip-Hop + College Anthems", "note": "R&B and throwbacks", "length": "49:37", "tags": ["Bay Area", "Hip-hop", "R&B", "Throwbacks"] },
+    { "id": "rbmIjr6YLLg", "title": "Bay Area Hits + Club Hip-Hop", "note": "Throwback R&B and edits", "length": "59:53", "tags": ["Bay Area", "Hip-hop", "Throwbacks"] },
+    { "id": "wwHEzq2t6ZU", "title": "RnB After Dark", "note": "Bryson Tiller, Summer Walker, Jeremih, Frank Ocean", "length": "37:38", "tags": ["R&B"] },
+    { "id": "tVGur1_OsEs", "title": "90s R&B Bedroom Jam Session", "note": "New Edition, SWV, Janet Jackson, Shai", "length": "33:52", "tags": ["R&B", "Throwbacks"] },
+    { "id": "C3wdTf4TVVw", "title": "90s–2000s R&B Mix", "note": "Old school and classic hits", "length": "39:50", "tags": ["R&B", "Throwbacks"] },
+    { "id": "jFrPmS4AzCU", "title": "Non-Stop Upbeat Party Mix", "note": "2000s nostalgia, sing-alongs, EDM", "length": "59:22", "tags": ["Throwbacks"] }
+  ],
+  "tracks": [
+    { "url": "https://soundcloud.com/thedjgelo/shabang-x-love-gelo-edit", "title": "Shabang Love (GELO edit)" },
+    { "url": "https://soundcloud.com/thedjgelo/brrrrrdadumdum-x-donk-mashup", "title": "Brrrrrdadumdum x Donk (GELO edit)" }
+  ]
+}
