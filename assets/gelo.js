@@ -344,6 +344,22 @@
         figures[index].classList.add("now");
       }, 3600);
     }
+    const chrome = $(".chrome", hero);
+    chrome.addEventListener("click", () => {
+      if (still || chrome.classList.contains("spin")) return;
+      chrome.classList.add("spin");
+      setTimeout(() => {
+        const face = $("span", chrome);
+        face.style.transition = "none";
+        chrome.classList.remove("spin");
+        void face.offsetWidth;
+        face.style.transition = "";
+      }, 1350);
+    });
+    if (!still && matchMedia("(hover: hover)").matches) hero.addEventListener("pointermove", (e) => {
+      chrome.style.setProperty("--ry", `${(e.clientX / innerWidth - .3) * 22}deg`);
+      chrome.style.setProperty("--rx", `${(.75 - e.clientY / innerHeight) * 14}deg`);
+    });
   };
 
   /* ---------- Silent clip: plays while it is on screen ---------- */
