@@ -74,7 +74,9 @@ button { cursor: pointer; }
   transition: background .3s;
 }
 .top.solid, .menu-open .top { background: rgb(5 5 6 / .94); }
-.top .mark img { width: 104px; height: 52px; }
+/* The G has a spike below the baseline, so the letters are centred by eye. */
+.top .mark { padding-block: 10px; }
+.top .mark img { width: 116px; height: auto; transform: translateY(4px); }
 .top .mark { transition: opacity .3s; }
 .top:has(~ main .hero):not(.solid) .mark { opacity: 0; pointer-events: none; }
 .menu-open .top .mark { opacity: 1 !important; }
@@ -93,9 +95,9 @@ button { cursor: pointer; }
 .screens { position: absolute; inset: 0; display: flex; }
 .screens figure { flex: 1; margin: 0; overflow: hidden; transition: flex-grow .8s var(--ease); }
 .screens img { width: 100%; height: 112%; object-fit: cover; object-position: 50% 30%; transform: translateY(calc(var(--p, 0) * var(--d, -1) * 9%)); }
-.screens figure:nth-child(1) img { object-position: 46% 60%; }
-.screens figure:nth-child(2) img { --d: -.3; object-position: 48% 22%; }
-.screens figure:nth-child(3) img { object-position: 40% 55%; }
+.screens figure:nth-child(1) img { object-position: 46% 30%; }
+.screens figure:nth-child(2) img { --d: -.3; object-position: 30% 0; }
+.screens figure:nth-child(3) img { object-position: 46% 30%; }
 .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(5 5 6 / .6), transparent 18%, transparent 42%, rgb(5 5 6 / .82) 78%, var(--black)); }
 .hero-copy {
@@ -106,16 +108,7 @@ button { cursor: pointer; }
 .hero-copy a, .hero-copy button { pointer-events: auto; }
 .hero h1 { font-size: clamp(26px, 2.9vw, 46px); }
 .hero .lede { margin: 12px 0 24px; color: var(--light); }
-.chrome { padding: 0; border: 0; background: none; perspective: 1100px; }
-.chrome span { display: block; position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out; }
-.chrome img { width: 100%; height: auto; }
-.chrome span::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / .85) 50%, transparent 58%) no-repeat 130% 0 / 260% 100%;
-  -webkit-mask: url("/assets/img/logo-1200.webp") center / 100% 100%; mask: url("/assets/img/logo-1200.webp") center / 100% 100%;
-  mix-blend-mode: overlay;
-}
-.chrome.spin span { transition: transform 1.3s var(--ease); transform: rotateY(360deg); }
+.wordmark { width: 100%; height: auto; }
 
 /* Event */
 .event { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 88px); align-items: center; }
@@ -173,6 +166,9 @@ button { cursor: pointer; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px 6vw; }
 .stick { position: sticky; top: calc(var(--header) + 24px); align-self: start; }
 .stick p { margin-top: 20px; }
+.clip { position: relative; max-width: 560px; margin-top: 32px; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 4px; background: var(--panel); }
+.clip button { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: rgb(5 5 6 / .78); color: var(--light); font-weight: 600; }
 .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .rows li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .rows strong { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.15; font-weight: 700; font-stretch: 88%; transition: font-stretch .45s var(--ease); }
@@ -221,7 +217,8 @@ button { cursor: pointer; }
 .shots a { display: block; font-weight: 600; text-underline-offset: 4px; }
 .shots img, .shots .logo { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; margin-bottom: 12px; border-radius: 4px; }
 .shots .logo { display: grid; place-items: center; padding: 10%; background: var(--panel); }
-.shots .logo img { aspect-ratio: auto; margin: 0; }
+.shots .logo img { aspect-ratio: auto; margin: 0; border-radius: 0; }
+.shots .logo.onlight { background: var(--light); }
 .bio { margin-bottom: 40px; }
 .bio h3 { margin-bottom: 12px; }
 .bio .btn { margin-top: 20px; }
@@ -296,12 +293,10 @@ legend { margin-bottom: 24px; padding: 0; font-size: clamp(25px, 3vw, 42px); fon
 .js h2.widen { font-stretch: 70%; }
 .js h2.widen.in { font-stretch: 125%; transition: font-stretch 1.1s var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
-  .chrome span::after { animation: glint 7s 1.2s var(--ease) infinite; }
   .screens figure { animation: drop 1s var(--ease) backwards; }
   .screens figure:nth-child(2) { animation-delay: .12s; }
   .screens figure:nth-child(3) { animation-delay: .24s; }
 }
-@keyframes glint { 0% { background-position: 130% 0; } 28%, 100% { background-position: -30% 0; } }
 @keyframes drop { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 ::view-transition-old(root) { animation-duration: .16s; }
 ::view-transition-new(root) { animation-duration: .32s; }
@@ -312,7 +307,6 @@ legend { margin-bottom: 24px; padding: 0; font-size: clamp(25px, 3vw, 42px); fon
 }
 
 @media (max-width: 1000px) {
-  .screens figure:nth-child(2) img { object-position: 60% 22%; }
   .event { grid-template-columns: minmax(0, auto) minmax(0, 1fr); }
   .event .flyer { grid-column: 1 / -1; width: 100%; max-width: 420px; order: -1; }
   .foot { grid-template-columns: minmax(0, 1fr); }
@@ -323,7 +317,7 @@ legend { margin-bottom: 24px; padding: 0; font-size: clamp(25px, 3vw, 42px); fon
   :root { --header: 60px; }
   .top { gap: 8px; }
   .top .mark { margin-right: auto; }
-  .top .mark img { width: 88px; height: 44px; }
+  .top .mark img { width: 104px; }
   .menu-btn { display: grid; align-content: center; }
   .top nav {
     position: fixed; inset: var(--header) 0 0; display: none; flex-direction: column; justify-content: center; gap: 4px;
@@ -336,9 +330,7 @@ legend { margin-bottom: 24px; padding: 0; font-size: clamp(25px, 3vw, 42px); fon
 
   .screens figure { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; animation: none; }
   .screens figure.now { opacity: 1; }
-  .screens figure:nth-child(2) img { object-position: 50% 22%; }
   .hero-copy { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .chrome { width: 78%; }
   .hero .lede { margin: 8px 0 18px; }
   .hero .actions .btn { flex: 1; padding: 0 14px; }
 
