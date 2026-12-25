@@ -22,6 +22,9 @@ const getSecretKey = () => {
   return "";
 };
 
+const safe = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] || c));
+
 const toBase64 = (bytes: Uint8Array) => {
   let binary = "";
   const chunk = 0x8000;
@@ -52,6 +55,13 @@ Deno.serve(async (req) => {
       return Response.json({ ok: false, error: "Admin access required" }, { status: 403, headers });
     }
 
+    // Once two-step login is on, a password-only session can't send invoices either.
+    const hasSecondStep = (userData.user.factors || []).some((f) => f.status === "verified");
+    const claims = JSON.parse(atob(jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    if (hasSecondStep && claims.aal !== "aal2") {
+      return Response.json({ ok: false, error: "Finish two-step login first" }, { status: 403, headers });
+    }
+
     const { invoice_id } = await req.json();
     if (!invoice_id) return Response.json({ ok: false, error: "Missing invoice_id" }, { status: 400, headers });
 
@@ -75,7 +85,7 @@ Deno.serve(async (req) => {
     const clientName = invoice.bookings.client_name || "there";
     const eventDate = invoice.bookings.event_date || "Date TBA";
     const subject = `DJ GELO Invoice ${invoice.invoice_number} — ${eventDate}`;
-    const html = `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#111"><p>Hi ${clientName},</p><p>Attached is invoice <strong>${invoice.invoice_number}</strong> for your ${invoice.bookings.event_type || "event"} on ${eventDate}.</p><p><strong>Balance due:</strong> $${Number(invoice.balance_due || 0).toFixed(2)}</p><p>Please let me know if you have any questions.</p><p>Thank you,<br>DJ GELO</p></div>`;
+    const html = `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#111"><p>Hi ${safe(clientName)},</p><p>Attached is invoice <strong>${safe(invoice.invoice_number)}</strong> for your ${safe(invoice.bookings.event_type || "event")} on ${eventDate}.</p><p><strong>Balance due:</strong> $${Math.max(0, Number(invoice.balance_due || 0)).toFixed(2)}</p><p>Please let me know if you have any questions.</p><p>Thank you,<br>DJ GELO</p></div>`;
 
     const resendResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
