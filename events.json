@@ -35,6 +35,27 @@
       "ticketUrl": "",
       "flyer": "",
       "embedUrl": "https://posh.vip/embed/checkout/back-in-the-bay-thanksgiving-weekend"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "Back 2 The Booth: The First Friday of 2027 | New Year's Day",
+      "venue": "Fuze",
+      "city": "San Jose, CA",
+      "address": "58 S 1st Street",
+      "time": "10 PM - 2 AM",
+      "type": "B2TB / CLUB",
+      "status": "public",
+      "promoterInstagramHandle": "back2thebooth",
+      "promoterInstagramUrl": "https://www.instagram.com/back2thebooth/",
+      "venueInstagramHandle": "fuzesj",
+      "venueInstagramUrl": "https://www.instagram.com/fuzesj/",
+      "buttonLabel": "Tickets / RSVP",
+      "instagramUrl": "https://www.instagram.com/back2thebooth/",
+      "ticketUrl": "https://posh.vip/e/the-first-friday-of-2027-new-years-day-rb-bay-area-hiphop-san-jose",
+      "flyer": "",
+      "embedUrl": "https://posh.vip/embed/checkout/the-first-friday-of-2027-new-years-day-rb-bay-area-hiphop-san-jose",
+      "age": "21+",
+      "eventBrand": "b2tb"
     }
   ],
   "past": [

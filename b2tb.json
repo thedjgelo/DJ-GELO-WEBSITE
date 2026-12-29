@@ -10,6 +10,25 @@
       { "name": "JB", "photo": "/assets/b2tb/jb.webp" },
       { "name": "Hello Nicki", "photo": "/assets/b2tb/hello-nicki.webp" },
       { "name": "TOPDOLF", "photo": "/assets/b2tb/topdolf.webp" }
+    ],
+    "city": "San Jose, CA",
+    "door": "Pay at the door after 11PM",
+    "flyer": "/assets/b2tb/005-flyer.webp",
+    "also": [
+      {
+        "name": "Back 2 The Booth: New Year's Day at ZOË Bar",
+        "venue": "ZOË Bar",
+        "city": "San Francisco, CA",
+        "address": "579 Howard St",
+        "time": "9:45 PM - 2 AM",
+        "age": "21+",
+        "type": "B2TB / CLUB",
+        "tickets": "https://posh.vip/e/back-2-the-booth-new-years-day-at-zo-bar",
+        "button": "Details",
+        "instagram": "https://www.instagram.com/zoebarsf/",
+        "venueIg": "https://www.instagram.com/zoebarsf/",
+        "promoterIg": "https://www.instagram.com/back2thebooth/"
+      }
     ]
   }
 }

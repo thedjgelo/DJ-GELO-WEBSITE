@@ -39,6 +39,29 @@
     return { venue: name.trim(), city: rest.join(",").trim() };
   };
 
+  const getB2TB = once(async () => {
+    const response = await fetch("/b2tb.json");
+    if (!response.ok) throw new Error("b2tb.json not found");
+    return response.json();
+  });
+
+  // b2tb.json can add a second night on the same date ("also"). It always lists after the main one.
+  // If that night is also in the admin calendar, the calendar's details win.
+  const withB2TB = (rows, extras) => {
+    const list = rows.map((event) => ({ ...event }));
+    Object.entries(extras).forEach(([date, extra]) => {
+      const same = (city) => list.find((event) => event.date === date && event.city.toLowerCase() === String(city).toLowerCase());
+      const main = extra.city && same(extra.city);
+      if (main) main.flyer ||= extra.flyer;
+      (extra.also || []).forEach((item) => {
+        const found = same(item.city);
+        if (found) found.second = true;
+        else list.push({ visibility: "public", brand: "b2tb", archived: true, ...item, date, second: true });
+      });
+    });
+    return list;
+  };
+
   const getEvents = once(async () => {
     let rows;
     try {
@@ -61,10 +84,12 @@
     }
     const now = new Date();
     const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-    const open = rows.filter((event) => event.visibility !== "private" && event.date).map((event) => ({ ...event, ...place(event) }));
+    const extras = await getB2TB().catch(() => ({}));
+    const open = withB2TB(rows.filter((event) => event.date).map((event) => ({ ...event, ...place(event) })), extras).filter((event) => event.visibility !== "private");
+    const mainFirst = (a, b) => Number(!!a.second) - Number(!!b.second);
     return {
-      upcoming: open.filter((event) => event.date >= today).sort((a, b) => a.date.localeCompare(b.date)),
-      past: open.filter((event) => event.date < today && event.archived).sort((a, b) => b.date.localeCompare(a.date))
+      upcoming: open.filter((event) => event.date >= today).sort((a, b) => a.date.localeCompare(b.date) || mainFirst(a, b)),
+      past: open.filter((event) => event.date < today && event.archived).sort((a, b) => b.date.localeCompare(a.date) || mainFirst(a, b))
     };
   });
 
@@ -109,13 +134,13 @@
     const where = [event.venue, event.address, event.city].filter(Boolean).join(", ");
     const tickets = link(event.tickets) || link(event.instagram) || link(event.promoterIg);
     const flyer = link(event.flyer);
-    return `<article class="event">
+    return `<article class="event${event.second ? " second" : ""}">
       <div class="date"><b>${Number(event.date.slice(8)) || ""}</b><span>${fmt(event.date, { month: "long" })}<br>${fmt(event.date, { weekday: "long" })}</span></div>
       <div>
         <span class="when">${daysAway(event.date)}</span>
         <h3>${esc(event.name || event.venue)}</h3>
         <p class="facts"><strong>${esc([event.venue, event.city].filter(Boolean).join(", "))}</strong>${esc([event.time, event.age].filter(Boolean).join(", "))}</p>
-        <div class="actions">${tickets ? `<a class="btn dark" data-ticket href="${tickets}" target="_blank" rel="noopener">${esc(event.button || "Details")}</a>` : ""}</div>
+        <div class="actions">${tickets ? `<a class="btn ${event.second ? "outline" : "dark"}" data-ticket href="${tickets}" target="_blank" rel="noopener">${esc(event.button || "Details")}</a>` : ""}</div>
         <div class="links">
           <button type="button" data-ics="${esc(event.date)}">Add to calendar</button>
           ${where ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Directions</a>` : ""}
@@ -200,7 +225,7 @@
     const list = $("#b2Lineup");
     const past = $("#b2Past");
     try {
-      const [data, extras] = await Promise.all([getEvents(), fetch("/b2tb.json").then((response) => (response.ok ? response.json() : {})).catch(() => ({}))]);
+      const [data, extras] = await Promise.all([getEvents(), getB2TB().catch(() => ({}))]);
       past.innerHTML = data.past.filter((event) => kind(event) === "b2tb").map(rowHTML).join("");
       const event = data.upcoming.find((item) => kind(item) === "b2tb");
       if (!event) return;
@@ -216,12 +241,21 @@
           ${extra.sound ? `<p class="sound">${esc(extra.sound)}</p>` : ""}
         </div><div>
           ${tickets ? `<a class="btn rsvp" data-ticket href="${tickets}" target="_blank" rel="noopener">${esc(extra.button || event.button || "Tickets")}</a>` : ""}
+          ${extra.door ? `<p class="door">${esc(extra.door)}</p>` : ""}
           <div class="links"><button type="button" data-ics="${esc(event.date)}">Add to calendar</button>${where ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Directions</a>` : ""}</div>
         </div></div>`;
       onCalendar(stage, () => event);
       if (extra.lineup?.length) {
         $("ul", list).innerHTML = extra.lineup.map((dj) => `<li><img src="${link(dj.photo)}" width="900" height="1125" alt="${esc(dj.name)}"><strong>${esc(dj.name)}</strong></li>`).join("");
         list.hidden = false;
+      }
+      const other = data.upcoming.find((item) => item.second && item.date === event.date && item !== event);
+      if (other) {
+        const url = link(other.tickets) || link(other.instagram);
+        const label = esc([other.venue, other.time].filter(Boolean).join(", "));
+        const also = $("#b2Also");
+        also.innerHTML = `Also ${fmt(other.date, { month: "short", day: "numeric" })} in ${esc(other.city.replace(/,\s*CA$/, ""))}: ${url ? `<a href="${url}" target="_blank" rel="noopener">${label}</a>` : label}`;
+        also.hidden = false;
       }
     } catch (error) { console.error("Back 2 the Booth dates could not load.", error); }
   };
