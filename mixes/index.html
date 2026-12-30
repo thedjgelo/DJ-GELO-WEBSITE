@@ -36,10 +36,15 @@
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </header>
   <main id="main">
-    <section class="intro"><h1>Mixes</h1><p class="lede">Press play and keep browsing. The mix follows you around the site.</p></section>
+    <section class="intro"><h1>Mixes</h1><p class="lede">Watch the newest uploads, or play a set from the list and it follows you around the site.</p></section>
     <section class="band" style="padding-top:0">
-      <div class="feature" id="latest"><a class="more" href="https://www.youtube.com/@thedjgelo/videos" target="_blank" rel="noopener">Watch on YouTube</a></div>
-      <div class="head"><h2 class="widen">More sets</h2><div class="filters" id="mixFilters" role="group" aria-label="Filter mixes by style"></div></div>
+      <div class="head"><h2 class="widen">Latest uploads</h2></div>
+      <!-- YouTube fills these players itself, newest upload first. UULF + the channel ID (without its UC) is the channel's full-length videos; UU instead would include Shorts. -->
+      <div class="uploads">
+        <figure><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFvG-1WwOA2LgoOD3RmQJXpQ" title="Latest upload from Back 2 the Booth" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a class="more" href="https://www.youtube.com/@back2thebooth/videos" target="_blank" rel="noopener">Back 2 the Booth on YouTube</a></figcaption></figure>
+        <figure><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFwRpPiiww6yUMld7i8RZqqw" title="Latest upload from DJ GELO" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a class="more" href="https://www.youtube.com/@thedjgelo/videos" target="_blank" rel="noopener">DJ GELO on YouTube</a></figcaption></figure>
+      </div>
+      <div class="head"><h2 class="widen">All sets</h2><div class="filters" id="mixFilters" role="group" aria-label="Filter mixes by style"></div></div>
       <div class="grid" id="mixGrid"></div>
     </section>
     <section class="band split" style="padding-top:0">

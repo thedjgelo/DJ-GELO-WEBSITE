@@ -304,26 +304,25 @@
   });
 
   /* ---------- Mixes ---------- */
-  const mixHTML = (mix, eager) => `<button class="mix" type="button" data-play="${esc(mix.id)}" data-title="${esc(mix.title)}">
-    <span class="shot"><img src="https://i.ytimg.com/vi/${esc(mix.id)}/maxresdefault.jpg" width="1280" height="720" alt="" ${eager ? "" : 'loading="lazy"'}><span class="play">${icon.play}</span><time>${esc(mix.length)}</time></span>
+  const mixHTML = (mix) => `<button class="mix" type="button" data-play="${esc(mix.id)}" data-title="${esc(mix.title)}">
+    <span class="shot"><img src="https://i.ytimg.com/vi/${esc(mix.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxres','hq')" width="1280" height="720" alt="" loading="lazy"><span class="play">${icon.play}</span>${mix.length ? `<time>${esc(mix.length)}</time>` : ""}</span>
     <span><h3>${esc(mix.title)}</h3><p>${esc(mix.note)}</p></span></button>`;
 
   const initMixes = async () => {
     const rail = $("#rail");
-    const latest = $("#latest");
     const grid = $("#mixGrid");
     const tracks = $("#tracks");
     const heroPlay = $("#heroPlay");
-    if (!rail && !latest && !heroPlay) return;
+    if (!rail && !grid && !heroPlay) return;
     let data;
     try { data = await getMixes(); } catch (error) {
       console.error("Mixes could not load.", error);
       const fallback = '<a class="btn" href="https://www.youtube.com/@thedjgelo/videos" target="_blank" rel="noopener">Watch on YouTube</a>';
       if (rail) rail.innerHTML = fallback;
-      if (latest) latest.innerHTML = fallback;
+      if (grid) grid.innerHTML = fallback;
       return;
     }
-    const [first, ...rest] = data.videos;
+    const [first] = data.videos;
     if (heroPlay && first) {
       heroPlay.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); play(first.id, first.title); });
     }
@@ -337,11 +336,10 @@
       rail.addEventListener("scroll", ends, { passive: true });
       ends();
     }
-    if (latest) {
-      latest.innerHTML = mixHTML(first, true);
-      const draw = (tag) => { grid.innerHTML = rest.filter((mix) => !tag || mix.tags.includes(tag)).map((mix) => mixHTML(mix)).join(""); markPlaying(); };
+    if (grid) {
+      const draw = (tag) => { grid.innerHTML = data.videos.filter((mix) => !tag || mix.tags.includes(tag)).map((mix) => mixHTML(mix)).join(""); markPlaying(); };
       const box = $("#mixFilters");
-      box.innerHTML = ["", ...new Set(rest.flatMap((mix) => mix.tags))].map((tag) => `<button type="button" data-tag="${esc(tag)}" aria-pressed="${!tag}">${esc(tag || "All")}</button>`).join("");
+      box.innerHTML = ["", ...new Set(data.videos.flatMap((mix) => mix.tags))].map((tag) => `<button type="button" data-tag="${esc(tag)}" aria-pressed="${!tag}">${esc(tag || "All")}</button>`).join("");
       box.addEventListener("click", (e) => {
         const button = e.target.closest("button");
         if (!button) return;
