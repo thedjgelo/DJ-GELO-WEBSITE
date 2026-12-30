@@ -23,13 +23,13 @@ jobs:
       - name: Get the last saved list
         run: |
           mkdir out
-          if git fetch --depth=1 origin youtube-uploads; then git show FETCH_HEAD:uploads.json > out/uploads.json; fi
+          if git fetch --depth=1 origin youtube-uploads; then git show FETCH_HEAD:uploads.json | tee last.json > out/uploads.json; fi
       - name: Read YouTube
         run: node .github/scripts/youtube.mjs out/uploads.json
       - name: Save if something changed
         run: |
           cd out
-          if git rev-parse -q --verify FETCH_HEAD >/dev/null && git show FETCH_HEAD:uploads.json | cmp -s - uploads.json; then echo "Nothing new"; exit 0; fi
+          if cmp -s ../last.json uploads.json; then echo "Nothing new"; exit 0; fi
           git init -q -b youtube-uploads
           git add uploads.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update YouTube uploads"
