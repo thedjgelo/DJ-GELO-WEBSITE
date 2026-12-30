@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://www.youtube-nocookie.com https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://lymenvodwdxpncblqyfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://posh.vip https://www.youtube-nocookie.com https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#050506">
   <title>DJ GELO, Bay Area open-format DJ</title>
@@ -48,7 +48,7 @@
         <div>
           <h1>DJ GELO, Bay Area open-format DJ</h1>
           <p class="lede">The records you came for, mixed for the moment.</p>
-          <div class="actions"><a class="btn" href="/book/">Book DJ GELO</a><a class="btn quiet" id="heroPlay" href="/mixes/">Play latest mix</a></div>
+          <div class="actions"><a class="btn" href="/book/">Book DJ GELO</a><a class="btn quiet" id="heroPlay" href="/mixes/">Play a mix</a></div>
         </div>
       </div>
     </section>
@@ -58,7 +58,16 @@
       <div id="next" aria-live="polite"><p>Checking the calendar…</p></div>
     </section>
 
-    <section class="band rail-wrap">
+    <section class="band">
+      <div class="head"><h2 class="widen">Latest uploads</h2></div>
+      <!-- YouTube fills these players itself, newest upload first. UULF + the channel ID (without its UC) is the channel's full-length videos; UU instead would include Shorts. -->
+      <div class="uploads">
+        <figure><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFvG-1WwOA2LgoOD3RmQJXpQ" title="Latest upload from Back 2 the Booth" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a class="more" href="https://www.youtube.com/@back2thebooth/videos" target="_blank" rel="noopener">Back 2 the Booth on YouTube</a></figcaption></figure>
+        <figure><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFwRpPiiww6yUMld7i8RZqqw" title="Latest upload from DJ GELO" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a class="more" href="https://www.youtube.com/@thedjgelo/videos" target="_blank" rel="noopener">DJ GELO on YouTube</a></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="band rail-wrap" style="padding-top:0">
       <div class="head"><h2 class="widen">Mixes</h2><div class="arrows"><button type="button" aria-label="Previous mixes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="More mixes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>
       <div class="rail" id="rail" tabindex="0" aria-label="Recent mixes"><a class="more" href="https://www.youtube.com/@thedjgelo/videos" target="_blank" rel="noopener">Watch on YouTube</a></div>
       <p style="margin-top:20px"><a class="more" href="/mixes/">All mixes and edits</a></p>

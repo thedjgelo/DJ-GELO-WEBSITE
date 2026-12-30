@@ -25,29 +25,10 @@
     });
   };
 
-  // New YouTube uploads, saved every hour by .github/workflows/youtube.yml. If they cannot load, the site shows mixes.json alone.
-  const getUploads = async () => {
-    try {
-      const response = await fetch("https://raw.githubusercontent.com/thedjgelo/DJ-GELO-WEBSITE/youtube-uploads/uploads.json", { signal: AbortSignal.timeout(4000) });
-      if (!response.ok) throw new Error(`uploads.json answered ${response.status}`);
-      return (await response.json()).videos;
-    } catch (error) { console.warn("New uploads could not load.", error); return []; }
-  };
-
-  // Uploads newer than "uploadsAfter" go first. A video that is also in mixes.json keeps the details written there.
   const getMixes = once(async () => {
-    const [response, uploads] = await Promise.all([fetch("/mixes.json"), getUploads()]);
+    const response = await fetch("/mixes.json");
     if (!response.ok) throw new Error("mixes.json not found");
-    const data = await response.json();
-    const known = new Set([...data.videos.map((mix) => mix.id), ...(data.hide || [])]);
-    const fresh = uploads.filter((video) => !known.has(video.id) && Date.parse(video.published) > Date.parse(data.uploadsAfter))
-      .map((video) => ({
-        id: video.id,
-        title: video.title,
-        note: `${video.channel === "DJ GELO" ? "" : `${video.channel}, `}${new Date(video.published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" })}`,
-        tags: []
-      }));
-    return { ...data, videos: [...fresh, ...data.videos] };
+    return response.json();
   });
 
   // The venue field sometimes holds "Venue, City, CA". Split it so both read cleanly.
@@ -323,26 +304,25 @@
   });
 
   /* ---------- Mixes ---------- */
-  const mixHTML = (mix, eager) => `<button class="mix" type="button" data-play="${esc(mix.id)}" data-title="${esc(mix.title)}">
-    <span class="shot"><img src="https://i.ytimg.com/vi/${esc(mix.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxres','hq')" width="1280" height="720" alt="" ${eager ? "" : 'loading="lazy"'}><span class="play">${icon.play}</span>${mix.length ? `<time>${esc(mix.length)}</time>` : ""}</span>
+  const mixHTML = (mix) => `<button class="mix" type="button" data-play="${esc(mix.id)}" data-title="${esc(mix.title)}">
+    <span class="shot"><img src="https://i.ytimg.com/vi/${esc(mix.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxres','hq')" width="1280" height="720" alt="" loading="lazy"><span class="play">${icon.play}</span>${mix.length ? `<time>${esc(mix.length)}</time>` : ""}</span>
     <span><h3>${esc(mix.title)}</h3><p>${esc(mix.note)}</p></span></button>`;
 
   const initMixes = async () => {
     const rail = $("#rail");
-    const latest = $("#latest");
     const grid = $("#mixGrid");
     const tracks = $("#tracks");
     const heroPlay = $("#heroPlay");
-    if (!rail && !latest && !heroPlay) return;
+    if (!rail && !grid && !heroPlay) return;
     let data;
     try { data = await getMixes(); } catch (error) {
       console.error("Mixes could not load.", error);
       const fallback = '<a class="btn" href="https://www.youtube.com/@thedjgelo/videos" target="_blank" rel="noopener">Watch on YouTube</a>';
       if (rail) rail.innerHTML = fallback;
-      if (latest) latest.innerHTML = fallback;
+      if (grid) grid.innerHTML = fallback;
       return;
     }
-    const [first, ...rest] = data.videos;
+    const [first] = data.videos;
     if (heroPlay && first) {
       heroPlay.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); play(first.id, first.title); });
     }
@@ -356,11 +336,10 @@
       rail.addEventListener("scroll", ends, { passive: true });
       ends();
     }
-    if (latest) {
-      latest.innerHTML = mixHTML(first, true);
-      const draw = (tag) => { grid.innerHTML = rest.filter((mix) => !tag || mix.tags.includes(tag)).map((mix) => mixHTML(mix)).join(""); markPlaying(); };
+    if (grid) {
+      const draw = (tag) => { grid.innerHTML = data.videos.filter((mix) => !tag || mix.tags.includes(tag)).map((mix) => mixHTML(mix)).join(""); markPlaying(); };
       const box = $("#mixFilters");
-      box.innerHTML = ["", ...new Set(rest.flatMap((mix) => mix.tags))].map((tag) => `<button type="button" data-tag="${esc(tag)}" aria-pressed="${!tag}">${esc(tag || "All")}</button>`).join("");
+      box.innerHTML = ["", ...new Set(data.videos.flatMap((mix) => mix.tags))].map((tag) => `<button type="button" data-tag="${esc(tag)}" aria-pressed="${!tag}">${esc(tag || "All")}</button>`).join("");
       box.addEventListener("click", (e) => {
         const button = e.target.closest("button");
         if (!button) return;
