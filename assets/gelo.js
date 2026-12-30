@@ -25,10 +25,29 @@
     });
   };
 
+  // New YouTube uploads, saved every hour by .github/workflows/youtube.yml. If they cannot load, the site shows mixes.json alone.
+  const getUploads = async () => {
+    try {
+      const response = await fetch("https://raw.githubusercontent.com/thedjgelo/DJ-GELO-WEBSITE/youtube-uploads/uploads.json", { signal: AbortSignal.timeout(4000) });
+      if (!response.ok) throw new Error(`uploads.json answered ${response.status}`);
+      return (await response.json()).videos;
+    } catch (error) { console.warn("New uploads could not load.", error); return []; }
+  };
+
+  // Uploads newer than "uploadsAfter" go first. A video that is also in mixes.json keeps the details written there.
   const getMixes = once(async () => {
-    const response = await fetch("/mixes.json");
+    const [response, uploads] = await Promise.all([fetch("/mixes.json"), getUploads()]);
     if (!response.ok) throw new Error("mixes.json not found");
-    return response.json();
+    const data = await response.json();
+    const known = new Set([...data.videos.map((mix) => mix.id), ...(data.hide || [])]);
+    const fresh = uploads.filter((video) => !known.has(video.id) && Date.parse(video.published) > Date.parse(data.uploadsAfter))
+      .map((video) => ({
+        id: video.id,
+        title: video.title,
+        note: `${video.channel === "DJ GELO" ? "" : `${video.channel}, `}${new Date(video.published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" })}`,
+        tags: []
+      }));
+    return { ...data, videos: [...fresh, ...data.videos] };
   });
 
   // The venue field sometimes holds "Venue, City, CA". Split it so both read cleanly.
@@ -305,7 +324,7 @@
 
   /* ---------- Mixes ---------- */
   const mixHTML = (mix, eager) => `<button class="mix" type="button" data-play="${esc(mix.id)}" data-title="${esc(mix.title)}">
-    <span class="shot"><img src="https://i.ytimg.com/vi/${esc(mix.id)}/maxresdefault.jpg" width="1280" height="720" alt="" ${eager ? "" : 'loading="lazy"'}><span class="play">${icon.play}</span><time>${esc(mix.length)}</time></span>
+    <span class="shot"><img src="https://i.ytimg.com/vi/${esc(mix.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxres','hq')" width="1280" height="720" alt="" ${eager ? "" : 'loading="lazy"'}><span class="play">${icon.play}</span>${mix.length ? `<time>${esc(mix.length)}</time>` : ""}</span>
     <span><h3>${esc(mix.title)}</h3><p>${esc(mix.note)}</p></span></button>`;
 
   const initMixes = async () => {

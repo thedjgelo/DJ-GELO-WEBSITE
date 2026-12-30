@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v6
+      - run: node .github/scripts/youtube.mjs /tmp/u.json && cat /tmp/u.json
       - run: |
           UA="Mozilla/5.0"
           for h in thedjgelo back2thebooth; do
