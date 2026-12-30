@@ -145,7 +145,7 @@ button { cursor: pointer; }
 /* Mix cards */
 .rail-wrap { padding-right: 0; }
 .rail-wrap .head { padding-right: var(--gutter); }
-.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 2px; padding: 4px var(--gutter) 12px 2px; scrollbar-width: none; }
+.rail { display: flex; align-items: flex-start; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 2px; padding: 4px var(--gutter) 12px 2px; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
 .rail .mix { flex: 0 0 clamp(272px, 40vw, 640px); scroll-snap-align: start; }
 .arrows { display: flex; gap: 8px; }
